@@ -1,0 +1,95 @@
+name: Commercialization gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commercialization-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  packaging-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: |
+          npm run check
+          node --check public/app.js
+
+      - name: Use Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax without loading model dependencies
+        run: python -c "from pathlib import Path; p=Path('bridge/app.py'); compile(p.read_text(encoding='utf-8'), str(p), 'exec')"
+
+      - name: Check privacy-safe release contents
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          import subprocess
+          from pathlib import Path, PurePosixPath
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z"], text=True
+          ).split("\0")
+          tracked = [item.replace("\\", "/") for item in tracked if item]
+
+          forbidden_exact = {".env", "data/memories.json"}
+          forbidden_prefixes = ("bridge/data/", "bridge/model/", "bridge/voices/")
+          forbidden_suffixes = {
+              ".log", ".out", ".tmp", ".cache", ".pem", ".key", ".pt",
+              ".wav", ".mp3", ".m4a", ".ogg", ".flac", ".webm",
+          }
+
+          violations = []
+          for item in tracked:
+              path = PurePosixPath(item)
+              lower = item.lower()
+              if item in forbidden_exact or lower.startswith(forbidden_prefixes):
+                  violations.append(item)
+              elif path.suffix.lower() in forbidden_suffixes:
+                  violations.append(item)
+
+          required = {
+              "LICENSE", "THIRD_PARTY_NOTICES.md", "TERMS.md", "PRIVACY.md",
+              "SECURITY.md", "COMMERCIALIZATION.md", ".env.example",
+          }
+          missing = sorted(required.difference(tracked))
+
+          package = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          if package.get("private") is not True:
+              violations.append("package.json must remain private until release counsel approves licensing")
+
+          env_text = Path(".env.example").read_text(encoding="utf-8")
+          for variable in ("OPENAI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY"):
+              match = re.search(rf"(?m)^{variable}=(.*)$", env_text)
+              if not match or match.group(1).strip():
+                  violations.append(f"{variable} must be present and blank in .env.example")
+
+          if missing or violations:
+              if missing:
+                  print("Missing release documents:", *missing, sep="\n- ")
+              if violations:
+                  print("Forbidden or unsafe tracked release content:", *sorted(set(violations)), sep="\n- ")
+              raise SystemExit(1)
+
+          print(f"Checked {len(tracked)} tracked files; no runtime memory, voice, log, or secret artifacts found.")
+          PY

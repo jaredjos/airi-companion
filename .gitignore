@@ -1,0 +1,37 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime conversation and durable memory
+data/*
+!data/memories.example.json
+
+# Local Chatterbox models, voice references, conditioning caches, and logs
+bridge/data/
+bridge/model/
+bridge/voices/
+
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node/runtime output
+node_modules/
+work/
+*.log
+*.out
+*.tmp
+*.cache
+npm-debug.log*
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

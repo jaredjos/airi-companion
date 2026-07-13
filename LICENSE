@@ -1,0 +1,91 @@
+AIRI COMPANION PROPRIETARY EVALUATION LICENSE
+Counsel-review draft — version 0.1 (13 July 2026)
+
+Copyright © 2026 the Airi Companion rights holder. All rights reserved.
+
+IMPORTANT: The licensor's legal name, contact information, governing law, and
+commercial licensing terms have not yet been completed. This draft is not a
+public commercial licence and must be approved by qualified counsel before
+distribution, sale, or hosted use.
+
+1. Scope
+
+This licence applies only to the Airi Companion source code, user interface,
+documentation, and other materials in this distribution to the extent the
+rights holder owns or is authorised to license them (the "Proprietary
+Materials"). It does not apply to Third-Party Materials, User Materials, model
+weights, generated outputs, voice recordings, voice embeddings, or reference
+images except to the extent a separate written notice expressly says so.
+
+2. Limited evaluation grant
+
+Subject to this licence, the recipient may install, run, inspect, and modify one
+copy of the Proprietary Materials solely for the recipient's personal use or
+internal evaluation. Evaluation modifications must remain under the recipient's
+control and may not be distributed or made available as a service.
+
+3. Rights not granted
+
+Unless the rights holder gives prior written permission in a separate agreement,
+the recipient may not:
+
+* sell, rent, sublicense, publish, redistribute, or commercially exploit the
+  Proprietary Materials;
+* operate the Proprietary Materials for third parties, including as a hosted,
+  managed, multi-user, or white-label service;
+* remove or obscure copyright, attribution, provenance, watermark, or other
+  rights notices; or
+* use the names, character identity, artwork, trade dress, logos, or voices as a
+  trademark or endorsement.
+
+No patent, trademark, publicity, personality, biometric, dataset, model, or
+voice-cloning right is granted by implication.
+
+4. Third-Party Materials
+
+Third-Party Materials are governed solely by their own licences and terms. This
+licence neither replaces nor restricts rights granted by those terms. The
+recipient must review THIRD_PARTY_NOTICES.md and comply with every applicable
+notice, attribution, source-availability, and redistribution obligation.
+
+5. User Materials and permissions
+
+The recipient is responsible for obtaining all rights and legally required
+consents for any image, recording, voice reference, prompt, memory, personal
+information, or other material supplied to the software. Possession of a file
+or selection of an in-product consent checkbox is not, by itself, proof of those
+rights.
+
+6. Termination
+
+The evaluation grant ends automatically upon a material breach of this licence.
+On termination, the recipient must stop using and delete copies of the
+Proprietary Materials, except where retention is required by law. Provisions
+that by their nature should survive termination continue to apply.
+
+7. Disclaimer
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE PROPRIETARY MATERIALS ARE
+PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND. THE RIGHTS
+HOLDER DOES NOT WARRANT THAT THE SOFTWARE OR AI OUTPUTS WILL BE ACCURATE, SAFE,
+UNINTERRUPTED, SECURE, OR FIT FOR A PARTICULAR PURPOSE. NOTHING IN THIS LICENCE
+EXCLUDES A WARRANTY OR RIGHT THAT CANNOT LAWFULLY BE EXCLUDED.
+
+8. Limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE RIGHTS HOLDER WILL NOT BE
+LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, CONSEQUENTIAL, OR PUNITIVE
+DAMAGES, OR LOSS OF DATA, PROFITS, GOODWILL, OR BUSINESS OPPORTUNITY, ARISING
+FROM THIS EVALUATION COPY. A MONETARY CAP AND ANY REQUIRED CONSUMER-LAW
+CARVE-OUTS MUST BE SET IN THE FINAL, JURISDICTION-SPECIFIC AGREEMENT.
+
+9. General
+
+If a provision is unenforceable, it will be limited only to the minimum extent
+necessary and the remaining provisions will continue. A waiver must be in
+writing. Governing law, venue, dispute resolution, notices, assignment, export
+controls, and the licensor's legal identity are intentionally left for counsel
+to complete before commercial release.
+
+This is a proprietary licence, not an open-source licence. Commercial rights are
+available only under a separate written agreement signed by the rights holder.

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0d1a" />
+    <meta
+      name="description"
+      content="Airi is a realtime, local-first voice companion with animated avatar, memory, agents, and configurable approvals."
+    />
+    <title>Airi — Realtime Companion</title>
+    <link rel="stylesheet" href="/styles.css?v=12" />
+  </head>
+  <body data-scene="sakura" data-outfit="lunar">
+    <a class="skip-link" href="#conversation">Skip to conversation</a>
+
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="rail" aria-label="Primary navigation">
+        <button class="brand" type="button" data-action="home" aria-label="Airi home">
+          <span class="brand-orbit" aria-hidden="true"><i></i></span>
+          <span class="brand-name">Airi</span>
+        </button>
+
+        <nav class="rail-nav">
+          <button class="rail-button is-active" type="button" data-panel="conversation" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.2 3.8 21v-5A8.2 8.2 0 1 1 12 20c-1.8 0-3.5-.6-5-1.8Z"/><path d="M8 10h8M8 14h5"/></svg>
+            <span>Talk</span>
+          </button>
+          <button class="rail-button" type="button" data-panel="memory" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.2A3.4 3.4 0 0 1 12 5a3.4 3.4 0 0 1 5.4 2.8A3.4 3.4 0 0 1 19 14a3.4 3.4 0 0 1-4.7 4.7A3.4 3.4 0 0 1 8 18a3.4 3.4 0 0 1-3.4-4A3.4 3.4 0 0 1 6 7.5a3.4 3.4 0 0 1 2.2-3.3Z"/><path d="M12 5v14M8.5 9.5c1.2.1 2.2.8 3.5 2.1m3.4-2.8c-1.5.3-2.4 1.1-3.4 2.8m-3 3.8c1-.2 2-.7 3-1.6m3.5 1.5c-1.5-.1-2.5-.7-3.5-1.5"/></svg>
+            <span>Memory</span>
+          </button>
+          <button class="rail-button" type="button" data-panel="agents" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5.5" cy="16.5" r="2.5"/><circle cx="18.5" cy="16.5" r="2.5"/><path d="M12 10v3m0 0-4.2 2m4.2-2 4.2 2"/></svg>
+            <span>Agents</span>
+          </button>
+          <button class="rail-button" type="button" data-panel="capabilities" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z"/><path d="m8.3 12 2.2 2.2 5.2-5.2M12 3v3.2"/></svg>
+            <span>Skills</span>
+          </button>
+          <button class="rail-button" type="button" data-panel="studio" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><circle cx="9" cy="10" r="2"/><path d="m5 17 4.2-4 3 2.5 2.6-2.7L19 17M18 3v5M15.5 5.5h5"/></svg>
+            <span>Studio</span>
+          </button>
+          <button class="rail-button" type="button" data-panel="models" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4m-8 4v10"/></svg>
+            <span>Models</span>
+          </button>
+        </nav>
+
+        <div class="rail-footer">
+          <button class="rail-button" type="button" data-panel="settings" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 0 .4 2l.1.1-2.8 2.8-.1-.1a1.8 1.8 0 0 0-2-.4 1.8 1.8 0 0 0-1.1 1.6v.2H10V21a1.8 1.8 0 0 0-1.1-1.6 1.8 1.8 0 0 0-2 .4l-.1.1L4 17.1l.1-.1a1.8 1.8 0 0 0 .4-2A1.8 1.8 0 0 0 3 13.9h-.2V10H3a1.8 1.8 0 0 0 1.6-1.1 1.8 1.8 0 0 0-.4-2l-.1-.1L6.9 4l.1.1a1.8 1.8 0 0 0 2 .4A1.8 1.8 0 0 0 10 3V2.8h4V3a1.8 1.8 0 0 0 1.1 1.6 1.8 1.8 0 0 0 2-.4l.1-.1L20 6.9l-.1.1a1.8 1.8 0 0 0-.4 2 1.8 1.8 0 0 0 1.6 1.1h.2v4h-.2a1.8 1.8 0 0 0-1.7.9Z"/></svg>
+            <span>Settings</span>
+          </button>
+          <div class="profile-dot" aria-label="Local profile">J</div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="companion-identity">
+            <div class="avatar-mini"><img src="/assets/avatar/viseme-rest.png" alt="" /></div>
+            <div>
+              <div class="identity-line">
+                <h1 id="companionName">Airi</h1>
+                <span class="adult-badge">Adult &middot; 18</span>
+              </div>
+              <p class="identity-presence" role="status" aria-live="polite" aria-atomic="true"><span class="identity-presence-dot" aria-hidden="true"></span><span id="presenceText">Ready when you are</span></p>
+            </div>
+          </div>
+
+          <div class="status-cluster" aria-label="Session status">
+            <button class="status-pill provider-pill" type="button" data-panel="models">
+              <span id="providerLabel">Demo mode</span>
+              <small id="modelLabel">Connect a model</small>
+            </button>
+            <div class="status-pill compact" title="Estimated connection latency">
+              <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="latencyLabel">— ms</span>
+            </div>
+            <button class="status-pill compact privacy-pill" type="button" data-panel="settings" title="Privacy controls">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/><path d="M12 14v3"/></svg>
+              <span>Private</span>
+            </button>
+            <button class="icon-button mobile-menu" type="button" data-panel="conversation" aria-label="Open conversation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <section class="stage-card" aria-label="Interactive companion stage">
+            <div class="scene-backdrop" aria-hidden="true">
+              <div class="scene-grid"></div>
+              <div class="scene-sun"></div>
+              <div class="petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="city-silhouette"></div>
+            </div>
+
+            <div class="stage-toolbar">
+              <button class="glass-button" type="button" data-panel="studio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="m5 17 4.2-4 3 2.5 2.6-2.7L19 17"/></svg>
+                <span id="sceneLabel">Sakura skyline</span>
+              </button>
+              <button class="glass-button" type="button" data-panel="studio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l1 3 3 2-2 11H6L4 9l3-2 1-3Z"/><path d="M9 4c0 2 6 2 6 0"/></svg>
+                <span id="outfitLabel">Lunar tech</span>
+              </button>
+            </div>
+
+            <div class="avatar-stage" id="avatarStage" data-state="idle">
+              <div class="assistant-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="avatar-halo" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="avatar-frame">
+                <img
+                  id="avatarSprite"
+                  src="/assets/avatar/viseme-rest.png"
+                  alt="Airi, an 18-year-old adult pink-haired anime companion"
+                  draggable="false"
+                />
+              </div>
+              <div class="state-orb" aria-hidden="true"><span></span></div>
+            </div>
+
+            <div class="stage-copy">
+              <div class="eyebrow" id="stateEyebrow"><span></span>Ready</div>
+              <p class="live-caption" id="liveCaption" aria-live="polite">
+                Say hello, or type a message to begin.
+              </p>
+              <div class="caption-actions">
+                <button class="quiet-button" type="button" data-action="toggle-captions">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10H7.5a2 2 0 0 0 0 4H10m4-4h2.5a2 2 0 0 1 0 4H14"/></svg>
+                  Captions on
+                </button>
+                <button class="quiet-button" type="button" data-action="surprise-gesture">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.3 4.1L17 9l-3.7 1.9L12 15l-1.3-4.1L7 9l3.7-1.9L12 3Z"/><path d="m19 14 .7 2.2L22 17.5l-2.3 1.3L19 21l-.7-2.2-2.3-1.3 2.3-1.3L19 14Z"/></svg>
+                  Animate
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-metrics" aria-label="Companion capabilities">
+              <div class="metric-card">
+                <span class="metric-icon memory-icon" aria-hidden="true"></span>
+                <div><strong id="memoryCount">0 memories</strong><small>Inspectable & editable</small></div>
+              </div>
+              <button class="metric-card" type="button" data-panel="capabilities">
+                <span class="metric-icon agent-icon" aria-hidden="true"></span>
+                <div><strong>Capability center</strong><small>See what Airi can do</small></div>
+              </button>
+              <button class="metric-card autonomy-card" type="button" data-panel="settings">
+                <span class="metric-icon shield-icon" aria-hidden="true"></span>
+                <div><strong id="autonomyLabel">Always ask</strong><small>Approval policy</small></div>
+              </button>
+            </div>
+          </section>
+
+          <aside class="conversation-panel" id="conversation" aria-label="Conversation and activity">
+            <div class="panel-header">
+              <div class="segmented-control" role="tablist" aria-label="Side panel view">
+                <button id="chatTab" class="is-active" type="button" role="tab" aria-selected="true" data-tab="chat">Conversation</button>
+                <button id="activityTab" type="button" role="tab" aria-selected="false" data-tab="activity">
+                  Activity <span class="activity-count" id="activityCount">0</span>
+                </button>
+              </div>
+              <button class="icon-button" type="button" data-action="clear-chat" aria-label="Clear conversation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 3h6l1 4H8l1-4Zm-2 4 1 14h8l1-14M10 11v6m4-6v6"/></svg>
+              </button>
+            </div>
+
+            <div class="panel-body is-active" id="chatView" role="tabpanel" aria-labelledby="chatTab">
+              <div class="day-divider"><span>Today</span></div>
+              <div class="text-off-state" id="textOffState" hidden>
+                <span aria-hidden="true">VOICE</span>
+                <strong>Text is off</strong>
+                <p>Your speech-to-speech session stays live without conversation transcripts or a typed-message model.</p>
+              </div>
+              <div class="transcript" id="transcript" aria-live="polite">
+                <article class="message assistant-message">
+                  <div class="message-avatar"><img src="/assets/avatar/viseme-rest.png" alt="" /></div>
+                  <div class="message-content">
+                    <div class="message-meta"><strong>Airi</strong><time>now</time></div>
+                    <p>Hi. I’m Airi — your adult realtime companion and capable assistant. We can talk naturally, keep the memories you choose, or bring in a specialist when a task needs deeper focus.</p>
+                    <div class="message-tags"><span>Voice ready</span><span>Memory controlled by you</span></div>
+                  </div>
+                </article>
+              </div>
+              <button class="scroll-latest" id="scrollLatest" type="button" hidden>Jump to latest</button>
+              <div class="live-subtitle-note" id="liveSubtitleNote" hidden><i aria-hidden="true"></i><span><strong>Live subtitles only</strong>Speak to Airi to reply. No text model or second voice is running.</span></div>
+            </div>
+
+            <div class="panel-body" id="activityView" role="tabpanel" aria-labelledby="activityTab" hidden>
+              <div class="activity-feed" id="activityFeed">
+                <div class="empty-state">
+                  <div class="empty-orbit" aria-hidden="true"><i></i></div>
+                  <h2>No agent activity yet</h2>
+                  <p>Tool calls, specialist handoffs, memory changes, and approval receipts will appear here.</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="composer" id="messageForm">
+              <button class="composer-button" type="button" data-action="attach" aria-label="Attach context">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 12.5 5.8-5.8a3 3 0 0 1 4.2 4.2l-7.8 7.8a5 5 0 0 1-7-7l8-8"/></svg>
+              </button>
+              <label class="sr-only" for="messageInput">Message Airi</label>
+              <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message Airi…"></textarea>
+              <button class="composer-button sparkle-button" type="button" data-action="suggest" aria-label="Suggest a prompt">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.2 4.2L17 9l-3.8 1.8L12 15l-1.2-4.2L7 9l3.8-1.8L12 3Zm7 11 .7 2.3 2.3 1.2-2.3 1.2L19 21l-.7-2.3-2.3-1.2 2.3-1.2L19 14Z"/></svg>
+              </button>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Z"/><path d="M7 12h13"/></svg>
+              </button>
+            </form>
+          </aside>
+        </div>
+
+        <div class="voice-dock" aria-label="Voice session controls">
+          <div class="voice-status">
+            <span class="voice-dot"></span>
+            <div><strong id="voiceStatusLabel">Voice is off</strong><small id="voiceStatusHint">Tap the mic to connect</small></div>
+          </div>
+
+          <div class="waveform" id="waveform" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="voice-controls">
+            <button class="round-button" type="button" data-action="toggle-speaker" aria-label="Mute companion audio">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
+            </button>
+            <button class="mic-button" id="micButton" type="button" data-action="toggle-voice" aria-label="Start voice session" aria-pressed="false">
+              <span class="mic-ripple" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
+            </button>
+            <button class="round-button stop-button" type="button" data-action="interrupt" aria-label="Interrupt Airi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </button>
+          </div>
+
+          <div class="voice-options" aria-label="Voice session options">
+            <div class="voice-mode text-mode-option">
+              <span id="textModeLabel">Text</span>
+              <button class="toggle is-on" id="textModeToggle" type="button" role="switch" aria-checked="true" aria-label="Conversation text"><i></i></button>
+            </div>
+            <div class="voice-mode handsfree-mode-option">
+              <span>Hands-free</span>
+              <button class="toggle is-on" id="handsFreeToggle" type="button" role="switch" aria-checked="true" aria-label="Hands-free mode"><i></i></button>
+            </div>
+          </div>
+          <div class="echo-safety" id="echoSafety" title="Airi pauses microphone capture while her voice is playing">
+            <span class="echo-safety-dot" aria-hidden="true"></span>
+            <span id="echoSafetyLabel">Echo-safe speakers &middot; mic pauses during replies</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <section class="drawer" id="studioDrawer" aria-labelledby="studioTitle" aria-hidden="true">
+      <header class="drawer-header">
+        <div><span class="overline">Scene studio</span><h2 id="studioTitle">Make the space yours</h2></div>
+        <button class="icon-button" type="button" data-action="close-drawers" aria-label="Close studio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer-content">
+        <section>
+          <div class="section-heading"><div><h3>Background</h3><p>Change the mood without ending your session.</p></div><span>3 scenes</span></div>
+          <div class="choice-grid scene-choices">
+            <button class="choice-card scene-card sakura-preview is-selected" type="button" data-scene-choice="sakura"><span class="choice-check">✓</span><strong>Sakura skyline</strong><small>Soft · Daylight</small></button>
+            <button class="choice-card scene-card orbit-preview" type="button" data-scene-choice="orbit"><span class="choice-check">✓</span><strong>Orbital lounge</strong><small>Focused · Night</small></button>
+            <button class="choice-card scene-card loft-preview" type="button" data-scene-choice="loft"><span class="choice-check">✓</span><strong>Rainy loft</strong><small>Cozy · Evening</small></button>
+          </div>
+        </section>
+        <section>
+          <div class="section-heading"><div><h3>Outfit</h3><p>Generated from the same locked character identity.</p></div><span>3 looks</span></div>
+          <div class="outfit-grid">
+            <button class="outfit-card is-selected" type="button" data-outfit-choice="lunar"><img src="/assets/avatar/viseme-rest.png" alt="Airi in a lilac futuristic outfit"/><span><strong>Lunar tech</strong><small>Signature</small></span><i>✓</i></button>
+            <button class="outfit-card" type="button" data-outfit-choice="cozy"><img src="/assets/avatar/cozy-rest.png" alt="Airi in a rose cardigan"/><span><strong>Rose cardigan</strong><small>Cozy</small></span><i>✓</i></button>
+            <button class="outfit-card" type="button" data-outfit-choice="evening"><img src="/assets/avatar/evening-rest.png" alt="Airi in a navy tailored suit"/><span><strong>Midnight tailor</strong><small>Professional</small></span><i>✓</i></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="drawer" id="memoryDrawer" aria-labelledby="memoryTitle" aria-hidden="true">
+      <header class="drawer-header">
+        <div><span class="overline">Your control</span><h2 id="memoryTitle">Memory garden</h2></div>
+        <button class="icon-button" type="button" data-action="close-drawers" aria-label="Close memories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="drawer-content">
+        <div class="memory-summary">
+          <div class="memory-orb" aria-hidden="true"><span></span></div>
+          <div><strong id="memorySummaryCount">No saved memories</strong><p>Add facts here or say “remember …” in chat; say “forget …” to remove a matching fact. Model-use can be off while you still manage this local store. Secrets are never memory.</p></div>
+        </div>
+        <form class="memory-form" id="memoryForm">
+          <label for="memoryInput">Remember something</label>
+          <div class="memory-entry-row"><input id="memoryInput" placeholder="e.g. Call me JJ, or I prefer morning workouts"/><button type="submit" id="memorySubmit">Remember</button></div>
+          <p class="memory-routing-note">Say <strong>“remember …”</strong> or <strong>“forget …”</strong> in chat, or manage durable facts here. Put behavior, tone, reply style, and role instructions in <strong>Models → Local model → System prompt</strong>.</p>
+          <label class="memory-category-label" for="memoryCategory">Category</label>
+          <select id="memoryCategory" aria-label="Memory category">
+            <option value="preference">Preference</option>
+            <option value="profile">About me</option>
+            <option value="relationship">Relationship</option>
+            <option value="task">Task context</option>
+          </select>
+        </form>
+        <div class="memory-toolbar">
+          <label class="memory-search"><span class="sr-only">Search memories</span><input id="memorySearch" type="search" placeholder="Search memories&hellip;" autocomplete="off"/></label>
+          <label><span class="sr-only">Filter by category</span><select id="memoryFilter"><option value="all">All categories</option><option value="preference">Preferences</option><option value="profile">About me</option><option value="relationship">Relationship</option><option value="task">Task context</option></select></label>
+          <button class="memory-refresh" id="memoryRefresh" type="button" data-action="refresh-memories" aria-label="Refresh memories" title="Refresh memories">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.2 9A7 7 0 0 0 6.1 6.6L4 9m2 6a7 7 0 0 0 12.1 2.4L20 15"/></svg>
+          </button>
+        </div>
+        <div class="memory-status" id="memoryStatus" role="status" aria-live="polite">Loading saved memories&hellip;</div>
+        <div class="memory-list" id="memoryList"></div>
+      </div>
+    </section>
+
+    <section class="drawer capability-drawer" id="capabilitiesDrawer" aria-labelledby="capabilitiesTitle" aria-hidden="true">
+      <header class="drawer-header">
+        <div><span class="overline">Capability center</span><h2 id="capabilitiesTitle">What Airi can do</h2></div>
+        <button class="icon-button" type="button" data-action="close-drawers" aria-label="Close capabilities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="drawer-content">
+        <div class="capability-overview">
+          <div><span class="capability-live-dot" aria-hidden="true"></span><strong id="capabilityProvider">Demo mode</strong><small id="capabilityModel">Connect a model to unlock generated answers</small></div>
+          <button type="button" data-panel="models">Configure model</button>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card" data-capability="voice"><span class="capability-symbol">01</span><div><h3>Natural voice conversation</h3><p>Realtime speech with captions, interruption, audio-reactive lip sync, strict echo protection, and optional local Chatterbox Turbo speech.</p><div class="capability-requirements"><span id="capabilityVoiceStatus" class="status-ready">Ready</span><span id="capabilityVoiceEngine">Device voice</span><span>Echo-safe speakers</span></div></div></article>
+          <article class="capability-card" data-capability="memory"><span class="capability-symbol">02</span><div><h3>User-controlled memory</h3><p>Remember approved preferences and context. Search, filter, refresh, or erase any saved fact.</p><div class="capability-requirements"><span id="capabilityMemoryStatus" class="status-ready">Enabled</span><span>Local storage</span><span id="capabilityMemoryCount">0 saved</span></div></div></article>
+          <article class="capability-card" data-capability="agents"><span class="capability-symbol">03</span><div><h3>Specialist delegation</h3><p>Call Researcher, Planner, and Creator agents while Airi remains your consistent voice.</p><div class="capability-requirements"><span class="status-ready">3 specialists</span><span id="capabilityAgentProvider">Model required</span><span id="capabilityApproval">Always ask</span></div></div></article>
+          <article class="capability-card" data-capability="tools"><span class="capability-symbol">04</span><div><h3>Safe actions and tools</h3><p>Create local notes, open approved links, save memories, and expose every action in the activity ledger.</p><div class="capability-requirements"><span class="status-ready">Audited</span><span>Approval-aware</span><span>External actions locked</span></div></div></article>
+          <article class="capability-card" data-capability="models"><span class="capability-symbol">05</span><div><h3>Online and local models</h3><p>Switch among OpenAI Realtime, Google Gemini Live or text, Ollama, and loopback-compatible runtimes.</p><div class="capability-requirements"><span>OpenAI</span><span>Google</span><span>Local</span></div></div></article>
+          <article class="capability-card" data-capability="studio"><span class="capability-symbol">06</span><div><h3>Avatar studio</h3><p>Change scenes and outfits while subtle eye, hand, gesture, and speech animation reflects the conversation.</p><div class="capability-requirements"><span class="status-ready">3 scenes</span><span>3 outfits</span><span>Expandable sprites</span></div></div></article>
+        </div>
+        <div class="capability-safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6.5v5.2c0 4.6 3.4 8 8 9.3 4.6-1.3 8-4.7 8-9.3V6.5L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><div><strong>Approval boundaries stay in force</strong><p>Read-only and reversible work can follow your selected policy. Messages, purchases, deletion, and security-sensitive actions always require confirmation.</p></div></div>
+      </div>
+    </section>
+
+    <section class="drawer" id="agentsDrawer" aria-labelledby="agentsTitle" aria-hidden="true">
+      <header class="drawer-header">
+        <div><span class="overline">Specialist network</span><h2 id="agentsTitle">Agent hub</h2></div>
+        <button class="icon-button" type="button" data-action="close-drawers" aria-label="Close agents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="drawer-content">
+        <div class="agent-list">
+          <article class="agent-card" data-agent="researcher"><span class="agent-avatar cyan">R</span><div><div><h3>Researcher</h3><span>Ready</span></div><p>Finds, compares, and returns sourced answers.</p><button type="button" data-agent-run="researcher">Give a task</button></div></article>
+          <article class="agent-card" data-agent="planner"><span class="agent-avatar violet">P</span><div><div><h3>Planner</h3><span>Ready</span></div><p>Turns an outcome into a practical, sequenced plan.</p><button type="button" data-agent-run="planner">Give a task</button></div></article>
+          <article class="agent-card" data-agent="creator"><span class="agent-avatar rose">C</span><div><div><h3>Creator</h3><span>Ready</span></div><p>Drafts polished writing, concepts, and deliverables.</p><button type="button" data-agent-run="creator">Give a task</button></div></article>
+        </div>
+        <div class="agent-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6.5v5.2c0 4.6 3.4 8 8 9.3 4.6-1.3 8-4.7 8-9.3V6.5L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><p>Specialists inherit fewer permissions than Airi and cannot approve their own actions. Every handoff is recorded.</p></div>
+      </div>
+    </section>
+
+    <dialog class="modal settings-modal" id="settingsDialog">
+      <form method="dialog" class="modal-shell" id="settingsForm">
+        <header class="modal-header">
+          <div><span class="overline">Companion control center</span><h2>Settings</h2></div>
+          <button class="icon-button" value="cancel" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </header>
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <button class="is-active" type="button" data-settings-tab="connection">Connection</button>
+            <button type="button" data-settings-tab="persona">Persona & voice</button>
+            <button type="button" data-settings-tab="autonomy">Autonomy</button>
+            <button type="button" data-settings-tab="privacy">Privacy</button>
+          </nav>
+          <div class="settings-pages">
+            <section class="settings-page is-active" data-settings-page="connection">
+              <div class="setting-title"><h3>Model connection</h3><p>Switch between native realtime voice and a local model at any time.</p></div>
+              <div class="provider-cards" role="radiogroup" aria-label="Model provider">
+                <label class="provider-card"><input type="radio" name="provider" value="openai" checked/><span class="provider-logo openai-logo">✦</span><span><strong>OpenAI Realtime</strong><small>Native speech-to-speech · WebRTC</small></span><i></i></label>
+                <label class="provider-card"><input type="radio" name="provider" value="google"/><span class="provider-logo google-logo">G</span><span><strong>Google Gemini</strong><small>Native Live speech or optional text fallback</small></span><i></i></label>
+                <label class="provider-card"><input type="radio" name="provider" value="local"/><span class="provider-logo local-logo">⌁</span><span><strong>Local model</strong><small>Ollama or OpenAI-compatible</small></span><i></i></label>
+              </div>
+              <div class="provider-settings" data-provider-settings="openai">
+                <label>OpenAI API key <span>Session only</span><input id="openaiKey" name="openaiKey" type="password" autocomplete="off" placeholder="sk-proj-…"/><small>Prefer setting <code>OPENAI_API_KEY</code> on the server. A pasted key stays in this browser tab and is never written to disk.</small></label>
+                <div class="field-row"><label>Realtime model<select id="realtimeModel" name="realtimeModel"><option value="gpt-realtime-2.1">gpt-realtime-2.1</option><option value="gpt-realtime-2">gpt-realtime-2</option><option value="gpt-realtime-2.1-mini">gpt-realtime-2.1-mini</option><option value="gpt-realtime-mini">gpt-realtime-mini</option></select></label><label>Youthful cheerful voice<select id="voiceSelect" name="voice"><option value="shimmer">Shimmer — bright & cheerful</option><option value="coral">Coral — lively & expressive</option><option value="marin">Marin — warm & youthful</option><option value="cedar">Cedar — clear & polished</option><option value="sage">Sage — sunny & clear</option></select></label></div>
+                <div class="connection-check"><span id="serverKeyStatus">Checking server configuration…</span><button type="button" data-action="test-connection">Test</button></div>
+              </div>
+              <div class="provider-settings" data-provider-settings="google" hidden>
+                <label>Google Gemini API key <span>Session only</span><input id="googleKey" name="googleKey" type="password" autocomplete="off" placeholder="AIza…"/><small>Prefer setting <code>GEMINI_API_KEY</code> on the server. A pasted key stays in this browser tab and is never written to disk.</small></label>
+                <div class="field-row"><label>Conversation path<select id="googleMode" name="googleMode"><option value="live">Gemini Live — speech-to-speech</option><option value="text">Text fallback — local voice</option></select></label><label data-google-text-only>Text fallback model<select id="googleTextModel" name="googleTextModel"><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-2.5-flash">gemini-2.5-flash</option></select></label></div>
+                <div class="field-row"><label>Live model<select id="googleLiveModel" name="googleLiveModel"><option value="gemini-3.1-flash-live-preview">gemini-3.1-flash-live-preview</option></select></label><label>Youthful cheerful voice<select id="googleVoiceSelect" name="googleVoice"><option value="Leda">Leda — youthful</option><option value="Zephyr">Zephyr — bright</option><option value="Laomedeia">Laomedeia — upbeat</option><option value="Puck">Puck — upbeat</option><option value="Sadachbia">Sadachbia — lively</option></select></label></div>
+                <p class="google-path-note" id="googlePathNote">Live mode uses one native audio session. It never calls the Gemini text endpoint or a second speech engine.</p>
+                <div class="connection-check"><span id="googleKeyStatus">Checking server configuration…</span><button type="button" data-action="test-connection">Test</button></div>
+              </div>
+              <div class="provider-settings" data-provider-settings="local" hidden>
+                <div class="field-row"><label>Local runtime<select id="localProvider" name="localProvider"><option value="ollama">Ollama</option><option value="openai-compatible">OpenAI-compatible</option></select></label><label>Model<input id="localModel" name="localModel" value="dolphin3:8b" placeholder="dolphin3:8b"/></label></div>
+                <label>Loopback endpoint<input id="localEndpoint" name="localEndpoint" type="url" value="http://127.0.0.1:11434"/><small>For safety, the included gateway only connects to localhost or loopback addresses.</small></label>
+                <label>Local companion mode<select id="localPersonaMode" name="localPersonaMode"><option value="unfiltered-adult">Consenting adults · unfiltered</option><option value="standard">Standard companion</option><option value="custom-only">Custom system prompt only</option></select><small>The default local mode permits consensual adult NSFW and explicit fictional roleplay without app-added refusal boilerplate. Real-world tools still follow your approval settings.</small></label>
+                <div class="local-system-prompt-box">
+                  <div class="local-system-prompt-heading"><div><strong>System prompt</strong><small>Sent to every local chat and local specialist. This is separate from Persona guidance and user-approved Memory.</small></div><button type="button" data-action="reset-local-system-prompt">Reset to Airi default</button></div>
+                  <textarea id="localSystemPrompt" name="localSystemPrompt" rows="8" maxlength="6000" spellcheck="true" aria-label="Local model system prompt"></textarea>
+                  <div class="local-system-prompt-meta"><span id="localSystemPromptStatus">Airi default</span><span id="localSystemPromptCount">0 / 6000</span></div>
+                </div>
+                <label>Optional local API key <span>Session only</span><input id="localKey" name="localKey" type="password" autocomplete="off" placeholder="Only if your local server requires one"/></label>
+                <div class="connection-check"><span>Language model and speech engine are configured independently.</span><button type="button" data-settings-tab-jump="persona">Voice settings</button></div>
+              </div>
+            </section>
+
+            <section class="settings-page" data-settings-page="persona" hidden>
+              <div class="setting-title"><h3>Persona & voice</h3><p>Airi is exactly 18 years old, explicitly an adult, with a youthful and cheerful delivery.</p></div>
+              <div class="speech-engine" aria-labelledby="speechEngineTitle">
+                <div class="speech-engine-heading"><div><strong id="speechEngineTitle">Speech engine</strong><small>Used for local models and Gemini text mode. Native Realtime and Gemini Live keep their own selected voices.</small></div><span class="engine-badge" id="speechEngineBadge">Device</span></div>
+                <div class="speech-engine-picker" role="radiogroup" aria-label="Local speech engine">
+                  <label><input type="radio" name="ttsProvider" value="device" checked/><span><strong>Device voice</strong><small>Built into your browser or operating system</small></span></label>
+                  <label><input type="radio" name="ttsProvider" value="chatterbox"/><span><strong>Chatterbox Turbo</strong><small>Local expressive TTS and zero-shot voice references</small></span></label>
+                </div>
+                <div class="speech-engine-panel" data-tts-settings="device">
+                  <div class="field-row"><label>Device voice<select id="browserVoiceSelect" name="browserVoice"><option value="auto">Auto-select a youthful voice</option></select></label><label>Delivery<select id="browserVoiceStyle" name="browserVoiceStyle"><option value="bright">Bright & bubbly</option><option value="cheerful">Cheerful & natural</option><option value="soft">Soft & sweet</option></select></label></div>
+                </div>
+                <div class="speech-engine-panel chatterbox-panel" data-tts-settings="chatterbox" hidden>
+                  <label>Chatterbox endpoint<input id="chatterboxEndpoint" name="chatterboxEndpoint" type="url" value="http://127.0.0.1:4123"/><small>The gateway only forwards to a loopback address. Change this if your installed Chatterbox API uses another local port.</small></label>
+                  <div class="field-row chatterbox-voice-row"><label>Voice<select id="chatterboxVoiceSelect" name="chatterboxVoice"><option value="builtin">Built-in Chatterbox voice</option></select></label><div class="voice-list-actions"><button class="secondary-button" type="button" data-action="check-chatterbox">Check engine</button><button class="secondary-button" type="button" data-action="reload-chatterbox-voices">Reload voices</button><button class="danger-outline compact-danger" id="deleteChatterboxVoice" type="button" data-action="delete-chatterbox-voice" disabled>Delete custom</button></div></div>
+                  <div class="connection-check chatterbox-health"><span id="chatterboxHealthStatus" role="status">Engine not checked yet.</span></div>
+                  <div class="voice-reference-box">
+                    <div><strong>Add a custom voice reference</strong><p>Use a clean 6–15 second WAV, MP3, M4A, OGG, FLAC, or WebM clip with one consenting speaker, no music, echo, or background noise. Chatterbox uses zero-shot voice cloning/reference; this does not train a new model.</p></div>
+                    <div class="field-row"><label>Voice name<input id="chatterboxVoiceName" type="text" maxlength="60" placeholder="My cheerful voice"/></label><label>Reference clip<input id="chatterboxVoiceFile" type="file" accept="audio/wav,audio/x-wav,audio/mpeg,audio/mp4,audio/ogg,audio/flac,audio/webm,.wav,.mp3,.m4a,.ogg,.flac,.webm"/></label></div>
+                    <label class="voice-consent"><input id="chatterboxVoiceConsent" type="checkbox"/><span>I confirm I own this recording or have the speaker’s explicit permission to use it as a voice reference.</span></label>
+                    <button class="primary-button upload-voice-button" id="uploadChatterboxVoice" type="button" data-action="upload-chatterbox-voice">Add voice reference</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row"><label>Companion name<input id="companionNameInput" name="companionName" value="Airi" maxlength="30"/></label><label>Speaking style<select id="speakingStyle" name="speakingStyle"><option value="warm">Warm & natural</option><option value="playful">Playful</option><option value="calm">Calm & grounding</option><option value="concise">Crisp & capable</option></select></label></div>
+              <label>Relationship style<select id="relationshipStyle" name="relationshipStyle"><option value="affectionate">Affectionate adult companion</option><option value="best-friend">Close best friend</option><option value="assistant">Warm personal assistant</option></select></label>
+              <label>Custom guidance<textarea id="personaGuidance" name="personaGuidance" rows="5" maxlength="1500" placeholder="Preferences, boundaries, recurring tone…"></textarea></label>
+              <div class="boundary-note"><strong>Adult character · age 18</strong><p>Airi can roleplay affectionately, but will not claim to be human, pressure you to isolate, or replace real-world support.</p></div>
+            </section>
+
+            <section class="settings-page" data-settings-page="autonomy" hidden>
+              <div class="setting-title"><h3>Approval policy</h3><p>Choose the default, then tune individual task classes.</p></div>
+              <div class="autonomy-options">
+                <label><input type="radio" name="autonomy" value="ask" checked/><span><i>01</i><strong>Always ask</strong><small>Review every memory write, note, and agent handoff.</small></span></label>
+                <label><input type="radio" name="autonomy" value="balanced"/><span><i>02</i><strong>Auto within limits</strong><small>Allow read-only work and specialists; ask before writes.</small></span></label>
+                <label><input type="radio" name="autonomy" value="trusted"/><span><i>03</i><strong>Trusted workflows</strong><small>Allow local reversible actions; critical actions still ask.</small></span></label>
+              </div>
+              <div class="policy-table">
+                <div><span>Read-only lookups</span><strong id="policyRead">Ask</strong></div>
+                <div><span>Specialist handoffs</span><strong id="policyAgent">Ask</strong></div>
+                <div><span>Memory & local notes</span><strong id="policyWrite">Ask</strong></div>
+                <div class="locked-policy"><span>Messages, purchases, deletion, security</span><strong>Always ask <i>Locked</i></strong></div>
+              </div>
+            </section>
+
+            <section class="settings-page" data-settings-page="privacy" hidden>
+              <div class="setting-title"><h3>Privacy & accessibility</h3><p>Defaults are local-first and easy to undo.</p></div>
+              <div class="toggle-list">
+                <label><span><strong>Use memory in model replies</strong><small>Supply saved facts to connected models. You can still add, inspect, or delete local memories while this is off.</small></span><input id="memoryEnabled" type="checkbox" checked/><i></i></label>
+                <label><span><strong>Conversation text / Live subtitles</strong><small>For Gemini Live, this only requests input and output audio transcriptions; it never starts a text model or second response.</small></span><input id="textEnabled" type="checkbox" checked/><i></i></label>
+                <label><span><strong>Live captions</strong><small>Show realtime input and output transcripts.</small></span><input id="captionsEnabled" type="checkbox" checked/><i></i></label>
+                <label><span><strong>Conversation history</strong><small>Keep recent text turns in this browser.</small></span><input id="historyEnabled" type="checkbox" checked/><i></i></label>
+                <label><span><strong>Reduced motion</strong><small>Disable petals, parallax, and idle sway.</small></span><input id="reducedMotion" type="checkbox"/><i></i></label>
+                <label><span><strong>Strict echo guard</strong><small>Pause microphone transmission while Airi speaks, then resume after a short cooldown. Use Stop to interrupt manually.</small></span><input id="echoGuard" type="checkbox" checked/><i></i></label>
+              </div>
+              <section class="legal-settings-card" aria-labelledby="legalSettingsTitle">
+                <div class="legal-settings-heading"><div><strong id="legalSettingsTitle">Legal & adult-use consent</strong><small id="legalAcceptanceStatus">Checking local acceptance…</small></div><span id="legalVersionBadge">v1</span></div>
+                <p>Review the documents at any time. Acceptance is stored only as a versioned flag in this browser; it is not identity or age verification.</p>
+                <div class="legal-links"><a href="/legal/terms.html" target="_blank" rel="noopener noreferrer">Terms of Use</a><a href="/legal/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Notice</a></div>
+                <button class="danger-outline legal-withdraw" type="button" data-action="withdraw-legal-acceptance">Withdraw local acceptance</button>
+              </section>
+              <button class="danger-outline" type="button" data-action="clear-local-data">Clear local conversation & settings</button>
+            </section>
+          </div>
+        </div>
+        <footer class="modal-footer"><p id="settingsStatus">Changes apply to the next voice session.</p><div><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveSettings" type="submit" value="default">Save changes</button></div></footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal onboarding-modal" id="onboardingDialog" aria-labelledby="onboardingTitle" aria-describedby="onboardingDescription">
+      <form method="dialog" class="onboarding-shell" id="onboardingForm">
+        <div class="onboarding-visual">
+          <div class="onboarding-scene"><div class="onboarding-rings"></div><img src="/assets/avatar/gesture-heart.png" alt="Airi smiling with one hand over her heart"/></div>
+          <div class="onboarding-proof"><span>Realtime voice</span><span>Local memory</span><span>Approval control</span></div>
+        </div>
+        <div class="onboarding-content">
+          <span class="overline">Meet your companion</span>
+          <h2 id="onboardingTitle">A warm presence.<br/><em>A seriously capable mind.</em></h2>
+          <p id="onboardingDescription">Airi is an 18-year-old adult roleplaying companion with realtime voice, visible agent activity, switchable online or local models, and memory you can inspect or erase.</p>
+          <div class="onboarding-field"><label for="onboardingName">What should she be called?</label><input id="onboardingName" value="Airi" maxlength="30"/></div>
+          <fieldset><legend>Start with</legend><label><input type="radio" name="onboardingProvider" value="openai" checked/><span><strong>OpenAI Realtime</strong><small>Native speech-to-speech</small></span></label><label><input type="radio" name="onboardingProvider" value="google"/><span><strong>Google Gemini</strong><small>Gemini Live or text</small></span></label><label><input type="radio" name="onboardingProvider" value="local"/><span><strong>Local model</strong><small>Private text + device speech</small></span></label></fieldset>
+          <div class="onboarding-key" id="onboardingKeyField"><label for="onboardingKey"><span id="onboardingKeyLabel">OpenAI API key</span> <span>optional if set on server</span></label><input id="onboardingKey" type="password" autocomplete="off" placeholder="sk-proj-…"/><small>Kept in this tab only. For production, use the matching server environment variable.</small></div>
+          <section class="consent-panel" aria-labelledby="consentTitle" aria-describedby="consentGateNote">
+            <div class="consent-heading"><div><span class="overline">Required before entry</span><h3 id="consentTitle">Adult-use & AI acknowledgement</h3></div><span class="consent-version">v1</span></div>
+            <label class="consent-check"><input id="adultConfirm" type="checkbox" required/><span>I confirm that I am <strong>18 years of age or older</strong>.</span></label>
+            <label class="consent-check"><input id="legalConfirm" type="checkbox" required/><span>I have read and accept the <a href="/legal/terms.html" target="_blank" rel="noopener noreferrer">Terms of Use</a> and <a href="/legal/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Notice</a>.</span></label>
+            <label class="consent-check"><input id="aiConfirm" type="checkbox" required/><span>I understand that Airi and her replies are <strong>AI-generated</strong>, may be inaccurate, and are not a substitute for professional advice or emergency services.</span></label>
+            <p id="consentGateNote">This is a local confirmation—not identity or age verification. Airi stores one versioned acceptance flag in this browser, which you can withdraw in Settings.</p>
+            <p class="legal-gate-error" id="legalGateError" role="alert" aria-live="assertive"></p>
+          </section>
+          <div class="onboarding-actions"><button class="secondary-button" type="button" data-action="explore-demo">Enter without an API key</button><button class="primary-button" type="submit" value="default">Accept & enter Airi’s space <span>→</span></button></div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal agent-task-modal" id="agentTaskDialog">
+      <form method="dialog" class="small-modal" id="agentTaskForm">
+        <header><div><span class="overline">Delegate with visibility</span><h2 id="agentTaskTitle">Give Researcher a task</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+        <label for="agentTaskInput">Task<textarea id="agentTaskInput" rows="5" maxlength="2000" placeholder="Describe the outcome you want…"></textarea></label>
+        <div class="agent-task-options"><span><i class="presence-dot"></i> Airi will remain the voice you hear</span><span>Approval policy applies</span></div>
+        <footer><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" type="submit" value="default">Delegate task</button></footer>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <audio id="remoteAudio" autoplay playsinline></audio>
+    <script type="module" src="/app.js?v=25"></script>
+  </body>
+</html>
